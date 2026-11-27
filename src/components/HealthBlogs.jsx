@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 
 const blogs = [
   {
@@ -47,86 +49,127 @@ const blogs = [
   },
 ];
 
-const HealthBlogs = () => {
+const HealthBlogs = ({ onBlogClick }) => {
+  const [activeId, setActiveId] = useState(blogs[0].id);
+  const activeBlog = blogs.find((b) => b.id === activeId) || blogs[0];
+
   return (
-    <section className="w-full bg-white py-16 px-5 sm:px-8">
+    <section id="health-blogs" className="py-14 md:py-20 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
+        {/* Clean Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#fff1eb] dark:bg-[#251f33] text-[#e85d3f] text-xs font-semibold">
+              <BookOpen size={13} />
+              Health Insights
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1a1625] dark:text-white">
+              Health Blogs
+            </h2>
+          </div>
 
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#10243e] mb-4">
-            Health Blogs
-          </h2>
-
-          <p className="text-gray-600 text-base sm:text-lg">
-            Stay informed with expert healthcare insights and the latest
-            medical information.
+          <p className="max-w-md text-sm sm:text-base text-[#5b536b] dark:text-slate-400">
+            Stay informed with expert healthcare insights and the latest medical
+            information.
           </p>
         </div>
 
-        {/* Blog Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Interactive Spotlight + Compact Article List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Featured Story Spotlight */}
+          <article className="lg:col-span-6 rounded-3xl bg-white dark:bg-[#1a1625] border border-orange-100 dark:border-[#2c253d] overflow-hidden flex flex-col shadow-sm">
+            <div className="h-64 sm:h-72 overflow-hidden">
+              <img
+                src={activeBlog.image}
+                alt={activeBlog.title}
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
 
-          {blogs.map((blog) => (
-            <article
-              key={blog.id}
-              className="bg-white rounded-xl overflow-hidden shadow-md
-                         hover:shadow-xl transition-shadow duration-300
-                         border border-gray-100 flex flex-col"
-            >
-              {/* Blog Image */}
-              <div className="w-full h-52 overflow-hidden">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-full object-cover
-                             hover:scale-105 transition-transform duration-500"
-                />
+            <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1a1625] dark:text-white leading-snug">
+                  {activeBlog.title}
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-[#5b536b] dark:text-slate-300 leading-relaxed">
+                  {activeBlog.description}
+                </p>
               </div>
 
-              {/* Blog Content */}
-              <div className="p-6 flex flex-col flex-grow">
+              <div className="mt-6 pt-5 border-t border-orange-100/80 dark:border-[#2c253d]">
+                <a
+                  href={activeBlog.link}
+                  onClick={(e) => {
+                    if (activeBlog.link === "#") e.preventDefault();
+                    onBlogClick?.(activeBlog.title);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e85d3f] hover:bg-[#d14c30] text-white text-sm font-semibold transition-colors"
+                >
+                  <span>Read More</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </article>
 
-                <h3 className="text-lg font-semibold text-[#10243e]
-                               leading-7 mb-2">
-                  {blog.title}
-                </h3>
+          {/* Right: Clean Selectable List of All 5 Articles */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+            {blogs.map((blog) => {
+              const isSelected = blog.id === activeBlog.id;
+              return (
+                <div
+                  key={blog.id}
+                  onClick={() => setActiveId(blog.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveId(blog.id);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  className={`group flex items-center gap-4 p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-[#fff3ea] dark:bg-[#251f33] border-[#e85d3f] shadow-xs"
+                      : "bg-white dark:bg-[#1a1625] border-orange-100 dark:border-[#2c253d] hover:border-orange-300 dark:hover:border-[#42375a]"
+                  }`}
+                >
+                  <img
+                    src={blog.image}
+                    alt={blog.title}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0"
+                  />
 
-                <p className="text-sm text-[#53677f] leading-[1.4rem] mb-4">
-                  {blog.description}
-                </p>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1a1625] dark:text-white leading-snug line-clamp-2">
+                      {blog.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#6b6378] dark:text-slate-400 line-clamp-1">
+                      {blog.description}
+                    </p>
+                  </div>
 
-                {/* Read More */}
-                <div className="mt-auto border-t border-gray-100 pt-4">
                   <a
                     href={blog.link}
-                    className="flex items-center justify-between
-                               text-blue-600 text-sm font-medium
-                               hover:text-blue-800 transition-colors"
+                    aria-label={`Read more about ${blog.title}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (blog.link === "#") e.preventDefault();
+                      setActiveId(blog.id);
+                      onBlogClick?.(blog.title);
+                    }}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      isSelected
+                        ? "bg-[#e85d3f] text-white"
+                        : "bg-[#fffaf5] dark:bg-[#2c253d] text-[#1a1625] dark:text-white group-hover:bg-[#e85d3f] group-hover:text-white"
+                    }`}
                   >
-                    <span>Read More</span>
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
+                    <ArrowUpRight size={16} />
                   </a>
                 </div>
-
-              </div>
-            </article>
-          ))}
-
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

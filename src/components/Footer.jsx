@@ -1,176 +1,119 @@
+import { Zap, Shield, CheckCircle2, Lock, FileCheck } from "lucide-react";
 
-import React from "react";
-import {
-  Zap,
-  Shield,
-  CheckCircle2,
-  Lock,
-  FileCheck,
-} from "lucide-react";
+const patientLinks = [
+  { label: "Find Doctors", href: "#specialties" },
+  { label: "Ask Questions", href: "#top-cities" },
+  { label: "Symptom Checker", href: "#specialties" },
+];
 
-const Footer = () => {
-  const patientLinks = [
-    { label: "Find Doctors", href: "#" },
-    { label: "Ask Questions", href: "#" },
-    { label: "Symptom Checker", href: "#" },
-  ];
+const providerLinks = [
+  { label: "Provider Console", href: "#" },
+  { label: "Claim Profile", href: "#" },
+  { label: "Analytics", href: "#" },
+];
 
-  const providerLinks = [
-    { label: "Provider Console", href: "#" },
-    { label: "Claim Profile", href: "#" },
-    { label: "Analytics", href: "#" },
-  ];
+const resourceLinks = [
+  { label: "Health Blog", href: "#health-blogs" },
+  { label: "Treatment Costs", href: "#why-closestdoc" },
+  { label: "Privacy Policy", href: "#" },
+  { label: "HIPAA Notice", href: "#" },
+];
 
-  const resourceLinks = [
-    { label: "Health Blog", href: "#" },
-    { label: "Treatment Costs", href: "#" },
-    { label: "Privacy Policy", href: "#" },
-    { label: "HIPAA Notice", href: "#" },
-  ];
+const securityBadges = [
+  { label: "HIPAA Ready", icon: Shield },
+  { label: "ISO 27001 Ready", icon: CheckCircle2 },
+  { label: "AES-256 Encrypted", icon: Lock },
+  { label: "GDPR Compliant", icon: FileCheck },
+];
 
-  const securityBadges = [
-    {
-      label: "HIPAA Ready",
-      icon: Shield,
-      color: "text-blue-400",
-      border: "border-blue-700",
-      bg: "bg-blue-950/50",
-    },
-    {
-      label: "ISO 27001 Ready",
-      icon: CheckCircle2,
-      color: "text-emerald-400",
-      border: "border-emerald-700",
-      bg: "bg-emerald-950/50",
-    },
-    {
-      label: "AES-256 Encrypted",
-      icon: Lock,
-      color: "text-purple-400",
-      border: "border-purple-700",
-      bg: "bg-purple-950/50",
-    },
-    {
-      label: "GDPR Compliant",
-      icon: FileCheck,
-      color: "text-amber-400",
-      border: "border-amber-700",
-      bg: "bg-amber-950/50",
-    },
-  ];
+const LinkColumn = ({ title, links, onAction }) => (
+  <div>
+    <h3 className="mb-3.5 text-sm font-bold text-white">{title}</h3>
+    <ul className="space-y-2.5">
+      {links.map((link) => (
+        <li key={link.label}>
+          <a
+            href={link.href}
+            onClick={() => onAction?.(`Opened ${link.label}`)}
+            className="text-sm text-slate-300 hover:text-[#ff8a70] transition-colors"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
-  const LinkColumn = ({ title, links }) => (
-    <div>
-      <h3 className="mb-4 text-sm font-semibold text-white">
-        {title}
-      </h3>
-
-      <ul className="space-y-2.5">
-        {links.map((link) => (
-          <li key={link.label}>
-            <a
-              href={link.href}
-              className="text-sm text-slate-300 transition-colors duration-200 hover:text-blue-400"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-
+const Footer = ({ onAction }) => {
   return (
-    <footer className="w-full bg-[#101827] px-6 py-9 text-white sm:px-10">
-      <div className="mx-auto max-w-[1600px]">
-
-        {/* Main Footer */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-
-          {/* Brand Section */}
+    <footer className="px-4 sm:px-6 pb-8 pt-4">
+      <div className="max-w-6xl mx-auto rounded-3xl bg-[#1a1625] border border-[#2c253d] text-white p-8 sm:p-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
           <div>
-            <h2 className="mb-5 text-2xl font-bold text-white">
-              ClosestDoc
+            <h2 className="text-xl font-extrabold text-white">
+              Closest<span className="text-[#e85d3f]">Doc</span>
             </h2>
-
-            <p className="mb-4 max-w-[330px] text-sm leading-[1.6] text-slate-300">
-              Ultra-fast medical platform engineered for optimal
-              performance and user experience.
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              Ultra-fast medical platform engineered for optimal performance and
+              user experience.
             </p>
-
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-blue-950/80 px-3 py-1.5 text-xs font-medium text-blue-400">
-              <Zap size={14} className="fill-yellow-400 text-yellow-400" />
+            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#ff9b82]">
+              <Zap size={13} className="fill-amber-400 text-amber-400" />
               Powered by eBuilderz Infotech
             </div>
-
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-2 text-xs text-slate-400">
               Engineered by Naman Modi
             </p>
           </div>
 
-          {/* Patient Links */}
           <LinkColumn
             title="For Patients"
             links={patientLinks}
+            onAction={onAction}
           />
-
-          {/* Healthcare Providers */}
           <LinkColumn
             title="For Healthcare Providers"
             links={providerLinks}
+            onAction={onAction}
           />
-
-          {/* Resources */}
           <LinkColumn
             title="Resources"
             links={resourceLinks}
+            onAction={onAction}
           />
-
         </div>
 
-        {/* Divider */}
-        <div className="my-8 border-t border-slate-700" />
-
-        {/* Security Section */}
-        <div className="flex flex-col items-center text-center">
-
-          <h3 className="mb-3 text-l font-semibold text-white">
+        <div className="pt-8 text-center">
+          <h3 className="text-sm font-bold text-white mb-3">
             Security &amp; Compliance
           </h3>
 
-          {/* Security Badges */}
-          <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
             {securityBadges.map((badge) => {
               const Icon = badge.icon;
-
               return (
-                <div
+                <span
                   key={badge.label}
-                  className={`inline-flex items-center gap-1.5 rounded-full border ${badge.border} ${badge.bg} px-2.5 py-1 text-xs font-medium ${badge.color}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-200"
                 >
-                  <Icon size={12} />
+                  <Icon size={12} className="text-[#ff8a70]" />
                   {badge.label}
-                </div>
+                </span>
               );
             })}
           </div>
 
-          {/* Security Description */}
-          <p className="max-w-[680px] text-xs leading-[1.5] text-slate-400">
-            Your privacy and security are our top priority. All patient
-            data is encrypted with AES-256 and transmitted via TLS 1.3.
-            We comply with HIPAA, GDPR, and ISO 27001:2022 standards.
+          <p className="max-w-2xl mx-auto text-xs leading-relaxed text-slate-400">
+            Your privacy and security are our top priority. All patient data is
+            encrypted with AES-256 and transmitted via TLS 1.3. We comply with
+            HIPAA, GDPR, and ISO 27001:2022 standards.
           </p>
 
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-6 text-center">
-          <p className="text-sm text-slate-400">
+          <p className="mt-5 text-xs text-slate-400">
             © 2026 eBuilderz Infotech. All rights reserved.
           </p>
         </div>
-
       </div>
     </footer>
   );
