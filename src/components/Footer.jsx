@@ -89,7 +89,7 @@ const Footer = () => {
 
           {/* Brand Section */}
           <div>
-            <h2 className="mb-5 text-base font-bold text-white">
+            <h2 className="mb-5 text-2xl font-bold text-white">
               ClosestDoc
             </h2>
 
@@ -134,7 +134,7 @@ const Footer = () => {
         {/* Security Section */}
         <div className="flex flex-col items-center text-center">
 
-          <h3 className="mb-3 text-m font-semibold text-white">
+          <h3 className="mb-3 text-l font-semibold text-white">
             Security &amp; Compliance
           </h3>
 

@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   Search,
   MapPin,
-  ChevronDown,
   Zap,
 } from "lucide-react";
 
@@ -55,7 +54,7 @@ const HeroSection = () => {
                 type="text"
                 value={specialty}
                 onChange={(e) => setSpecialty(e.target.value)}
-                placeholder="Search specialties... (in Pathankot)"
+                placeholder="Search specialties...}"
                 className="w-full outline-none px-3 text-gray-700 placeholder:text-gray-500 bg-transparent"
               />
 
@@ -74,8 +73,6 @@ const HeroSection = () => {
                   <option value="Jalandhar">Jalandhar</option>
                   <option value="Chandigarh">Chandigarh</option>
                 </select>
-
-                <ChevronDown size={14} className="text-gray-500" />
               </div>
             </div>
 

@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 
+
 import {
   Users,
   Hospital,
@@ -22,6 +23,7 @@ import {
   ShieldCheck,
   Microscope,
 } from "lucide-react";
+
 
 // Doctor Specialties
 const doctorSpecialties = [
@@ -107,6 +109,8 @@ const Navbar = () => {
     setActiveMenu(null);
   };
 
+  
+
   // Dynamic menu content
   const isDoctor = activeMenu === "doctors";
 
@@ -120,16 +124,20 @@ const Navbar = () => {
       {/* Navbar */}
       <div className="max-w-[1500px] h-full mx-auto px-6 flex items-center justify-between">
 
-        {/* Logo */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md">
-            CD
-          </div>
+       {/* Logo */}
+<div className="flex items-center gap-3 shrink-0">
+  <div className="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center">
+    <img
+      src="/favicon.jfif"
+      alt="ClosestDoc Logo"
+      className="w-full h-full object-contain"
+    />
+  </div>
 
-          <h1 className="text-xl font-bold text-gray-900">
-            ClosestDoc
-          </h1>
-        </div>
+  <h1 className="text-xl font-bold text-gray-900">
+    ClosestDoc
+  </h1>
+</div>
 
         {/* Navigation Links */}
         <div className="hidden lg:flex items-center gap-8">
