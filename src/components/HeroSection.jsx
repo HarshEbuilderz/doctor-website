@@ -54,7 +54,7 @@ const HeroSection = () => {
                 type="text"
                 value={specialty}
                 onChange={(e) => setSpecialty(e.target.value)}
-                placeholder="Search specialties...}"
+                placeholder="Search specialties..."
                 className="w-full outline-none px-3 text-gray-700 placeholder:text-gray-500 bg-transparent"
               />
 
